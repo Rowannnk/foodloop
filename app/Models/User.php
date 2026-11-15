@@ -17,28 +17,34 @@ class User extends Authenticatable implements MustVerifyEmail
     /** @use HasFactory<UserFactory> */
     use HasFactory, Notifiable;
 
-    /**
-     * Get all organizations owned by this user.
-     */
     public function organizations(): HasMany
     {
         return $this->hasMany(Organization::class);
     }
 
-    /**
-     * Get all reservations made by this user.
-     */
     public function reservations(): HasMany
     {
         return $this->hasMany(Reservation::class);
     }
 
-    /**
-     * Get all pickups confirmed by this user.
-     */
     public function confirmedPickups(): HasMany
     {
         return $this->hasMany(Pickup::class, 'confirmed_by');
+    }
+
+    public function isAdmin(): bool
+    {
+        return $this->role === 'ADMIN';
+    }
+
+    public function isDonor(): bool
+    {
+        return $this->role === 'DONOR';
+    }
+
+    public function isRecipient(): bool
+    {
+        return $this->role === 'RECIPIENT';
     }
 
     protected function casts(): array
