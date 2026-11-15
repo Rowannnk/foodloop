@@ -1,9 +1,9 @@
-import { Head, Link } from "@inertiajs/react";
-import { ArrowLeft, Pencil } from "lucide-react";
+import { Head, Link } from '@inertiajs/react';
+import { ArrowLeft, Pencil } from 'lucide-react';
 
-import FoodListingForm from "@/components/food-listings/food-listing-form";
-import { Button } from "@/components/ui/button";
-import AppLayout from "@/layouts/app-layout";
+import FoodListingForm from '@/components/food-listings/food-listing-form';
+import { Button } from '@/components/ui/button';
+import AppLayout from '@/layouts/app-layout';
 
 type Organization = {
     id: number;

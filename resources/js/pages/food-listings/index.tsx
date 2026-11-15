@@ -1,4 +1,4 @@
-import { Head, Link, router } from "@inertiajs/react";
+import { Head, Link, router } from '@inertiajs/react';
 import {
     CalendarClock,
     MapPin,
@@ -7,15 +7,15 @@ import {
     Plus,
     Trash2,
     Utensils,
-} from "lucide-react";
-import { Button } from "@/components/ui/button";
+} from 'lucide-react';
+import { Button } from '@/components/ui/button';
 import {
     Card,
     CardContent,
     CardDescription,
     CardHeader,
     CardTitle,
-} from "@/components/ui/card";
+} from '@/components/ui/card';
 
 type Organization = {
     id: number;
@@ -67,15 +67,15 @@ type Props = {
 
 function formatDate(date: string | null): string {
     if (!date) {
-        return "Not provided";
+        return 'Not provided';
     }
 
     return new Date(date).toLocaleString(undefined, {
-        day: "numeric",
-        month: "short",
-        year: "numeric",
-        hour: "2-digit",
-        minute: "2-digit",
+        day: 'numeric',
+        month: 'short',
+        year: 'numeric',
+        hour: '2-digit',
+        minute: '2-digit',
     });
 }
 
@@ -88,7 +88,7 @@ function deleteListing(listing: FoodListing) {
 export default function FoodListingsIndex({ listings, canManage }: Props) {
     const availableCount = listings.data.filter(
         (listing) =>
-            listing.status === "AVAILABLE" && listing.available_quantity > 0,
+            listing.status === 'AVAILABLE' && listing.available_quantity > 0,
     ).length;
 
     return (
@@ -109,8 +109,8 @@ export default function FoodListingsIndex({ listings, canManage }: Props) {
 
                         <p className="mt-1 text-sm text-muted-foreground">
                             {canManage
-                                ? "Manage surplus food listings and track available quantities."
-                                : "Discover surplus food shared by local businesses."}
+                                ? 'Manage surplus food listings and track available quantities.'
+                                : 'Discover surplus food shared by local businesses.'}
                         </p>
                     </div>
 
@@ -167,7 +167,7 @@ export default function FoodListingsIndex({ listings, canManage }: Props) {
                                     Current page
                                 </p>
                                 <p className="text-2xl font-bold">
-                                    {listings.current_page} /{" "}
+                                    {listings.current_page} /{' '}
                                     {listings.last_page}
                                 </p>
                             </div>
@@ -179,13 +179,13 @@ export default function FoodListingsIndex({ listings, canManage }: Props) {
                     <div className="mb-4">
                         <h2 className="text-lg font-semibold">
                             {canManage
-                                ? "Your food listings"
-                                : "Available food"}
+                                ? 'Your food listings'
+                                : 'Available food'}
                         </h2>
                         <p className="text-sm text-muted-foreground">
                             {canManage
-                                ? "Select a listing to view or update its information."
-                                : "Choose a listing to see its details and pickup information."}
+                                ? 'Select a listing to view or update its information.'
+                                : 'Choose a listing to see its details and pickup information.'}
                         </p>
                     </div>
 
@@ -203,7 +203,7 @@ export default function FoodListingsIndex({ listings, canManage }: Props) {
                                 <p className="mt-2 max-w-md text-sm text-muted-foreground">
                                     {canManage
                                         ? "You haven't published any food listings yet. Create your first listing to share surplus food with your community."
-                                        : "There are currently no available food listings. Please check again later."}
+                                        : 'There are currently no available food listings. Please check again later.'}
                                 </p>
 
                                 {canManage && (
@@ -232,16 +232,16 @@ export default function FoodListingsIndex({ listings, canManage }: Props) {
                                             <span
                                                 className={`rounded-full px-2.5 py-1 text-xs font-medium ${
                                                     listing.status ===
-                                                        "AVAILABLE" &&
+                                                        'AVAILABLE' &&
                                                     listing.available_quantity >
                                                         0
-                                                        ? "bg-emerald-500/10 text-emerald-700 dark:text-emerald-400"
-                                                        : "bg-muted text-muted-foreground"
+                                                        ? 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-400'
+                                                        : 'bg-muted text-muted-foreground'
                                                 }`}
                                             >
                                                 {listing.available_quantity > 0
                                                     ? listing.status
-                                                    : "SOLD OUT"}
+                                                    : 'SOLD OUT'}
                                             </span>
                                         </div>
 
@@ -251,7 +251,7 @@ export default function FoodListingsIndex({ listings, canManage }: Props) {
 
                                         <CardDescription>
                                             {listing.food_category.name}
-                                            {" · "}
+                                            {' · '}
                                             {listing.organization.name}
                                         </CardDescription>
                                     </CardHeader>
@@ -267,9 +267,9 @@ export default function FoodListingsIndex({ listings, canManage }: Props) {
                                             <div className="flex items-center gap-2">
                                                 <Package className="size-4 shrink-0" />
                                                 <span>
-                                                    {listing.available_quantity}{" "}
-                                                    available out of{" "}
-                                                    {listing.quantity}{" "}
+                                                    {listing.available_quantity}{' '}
+                                                    available out of{' '}
+                                                    {listing.quantity}{' '}
                                                     {listing.unit}
                                                 </span>
                                             </div>
@@ -284,15 +284,15 @@ export default function FoodListingsIndex({ listings, canManage }: Props) {
                                                             .country,
                                                     ]
                                                         .filter(Boolean)
-                                                        .join(", ") ||
-                                                        "Location not provided"}
+                                                        .join(', ') ||
+                                                        'Location not provided'}
                                                 </span>
                                             </div>
 
                                             <div className="flex items-center gap-2">
                                                 <CalendarClock className="size-4 shrink-0" />
                                                 <span>
-                                                    Pickup ends:{" "}
+                                                    Pickup ends:{' '}
                                                     {formatDate(
                                                         listing.pickup_ends_at,
                                                     )}
@@ -359,7 +359,7 @@ export default function FoodListingsIndex({ listings, canManage }: Props) {
                             <Button
                                 key={`${index}-${link.label}`}
                                 asChild={Boolean(link.url)}
-                                variant={link.active ? "default" : "outline"}
+                                variant={link.active ? 'default' : 'outline'}
                                 size="sm"
                                 disabled={!link.url}
                             >

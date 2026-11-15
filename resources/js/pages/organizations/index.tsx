@@ -1,13 +1,13 @@
-import { Head, Link, router } from "@inertiajs/react";
-import { Building2, MapPin, Plus, Trash2, Utensils } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { Head, Link, router } from '@inertiajs/react';
+import { Building2, MapPin, Plus, Trash2, Utensils } from 'lucide-react';
+import { Button } from '@/components/ui/button';
 import {
     Card,
     CardContent,
     CardDescription,
     CardHeader,
     CardTitle,
-} from "@/components/ui/card";
+} from '@/components/ui/card';
 
 type Organization = {
     id: number;
@@ -38,11 +38,11 @@ type Props = {
 };
 
 const typeLabels: Record<string, string> = {
-    RESTAURANT: "Restaurant",
-    CAFE: "Cafe",
-    BAKERY: "Bakery",
-    SUPERMARKET: "Supermarket",
-    CHARITY: "Charity",
+    RESTAURANT: 'Restaurant',
+    CAFE: 'Cafe',
+    BAKERY: 'Bakery',
+    SUPERMARKET: 'Supermarket',
+    CHARITY: 'Charity',
 };
 
 export default function OrganizationsIndex({ organizations }: Props) {
@@ -133,7 +133,7 @@ export default function OrganizationsIndex({ organizations }: Props) {
                                     Current page
                                 </p>
                                 <p className="text-2xl font-bold">
-                                    {organizations.current_page} /{" "}
+                                    {organizations.current_page} /{' '}
                                     {organizations.last_page}
                                 </p>
                             </div>
@@ -193,13 +193,13 @@ export default function OrganizationsIndex({ organizations }: Props) {
                                             <span
                                                 className={`rounded-full px-2.5 py-1 text-xs font-medium ${
                                                     organization.is_active
-                                                        ? "bg-emerald-500/10 text-emerald-700 dark:text-emerald-400"
-                                                        : "bg-muted text-muted-foreground"
+                                                        ? 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-400'
+                                                        : 'bg-muted text-muted-foreground'
                                                 }`}
                                             >
                                                 {organization.is_active
-                                                    ? "Active"
-                                                    : "Inactive"}
+                                                    ? 'Active'
+                                                    : 'Inactive'}
                                             </span>
                                         </div>
 
@@ -224,8 +224,8 @@ export default function OrganizationsIndex({ organizations }: Props) {
                                                         organization.country,
                                                     ]
                                                         .filter(Boolean)
-                                                        .join(", ") ||
-                                                        "Location not provided"}
+                                                        .join(', ') ||
+                                                        'Location not provided'}
                                                 </span>
                                             </div>
 
@@ -233,7 +233,7 @@ export default function OrganizationsIndex({ organizations }: Props) {
                                                 <Utensils className="size-4 shrink-0" />
                                                 <span>
                                                     {organization.food_listings_count ??
-                                                        0}{" "}
+                                                        0}{' '}
                                                     food listings
                                                 </span>
                                             </div>
@@ -280,7 +280,7 @@ export default function OrganizationsIndex({ organizations }: Props) {
                             <Button
                                 key={`${index}-${link.label}`}
                                 asChild={Boolean(link.url)}
-                                variant={link.active ? "default" : "outline"}
+                                variant={link.active ? 'default' : 'outline'}
                                 size="sm"
                                 disabled={!link.url}
                             >

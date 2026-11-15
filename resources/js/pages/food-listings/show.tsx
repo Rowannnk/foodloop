@@ -1,4 +1,4 @@
-import { Head, Link, router } from "@inertiajs/react";
+import { Head, Link, router } from '@inertiajs/react';
 import {
     ArrowLeft,
     CalendarClock,
@@ -10,16 +10,16 @@ import {
     Tag,
     Trash2,
     Utensils,
-} from "lucide-react";
+} from 'lucide-react';
 
-import { Button } from "@/components/ui/button";
+import { Button } from '@/components/ui/button';
 import {
     Card,
     CardContent,
     CardDescription,
     CardHeader,
     CardTitle,
-} from "@/components/ui/card";
+} from '@/components/ui/card';
 
 type Organization = {
     id: number;
@@ -68,18 +68,18 @@ type Props = {
 
 function formatDate(value: string | null): string {
     if (!value) {
-        return "Not provided";
+        return 'Not provided';
     }
 
     return new Date(value).toLocaleString(undefined, {
-        dateStyle: "medium",
-        timeStyle: "short",
+        dateStyle: 'medium',
+        timeStyle: 'short',
     });
 }
 
 export default function ShowFoodListing({ foodListing, canManage }: Props) {
     const isAvailable =
-        foodListing.status === "AVAILABLE" &&
+        foodListing.status === 'AVAILABLE' &&
         foodListing.available_quantity > 0;
 
     function deleteListing() {
@@ -98,7 +98,7 @@ export default function ShowFoodListing({ foodListing, canManage }: Props) {
         foodListing.organization.country,
     ]
         .filter(Boolean)
-        .join(", ");
+        .join(', ');
 
     return (
         <>
@@ -127,16 +127,16 @@ export default function ShowFoodListing({ foodListing, canManage }: Props) {
                                 <span
                                     className={`rounded-full px-2.5 py-1 text-xs font-medium ${
                                         isAvailable
-                                            ? "bg-emerald-500/10 text-emerald-700 dark:text-emerald-400"
-                                            : "bg-muted text-muted-foreground"
+                                            ? 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-400'
+                                            : 'bg-muted text-muted-foreground'
                                     }`}
                                 >
-                                    {isAvailable ? "Available" : "Sold out"}
+                                    {isAvailable ? 'Available' : 'Sold out'}
                                 </span>
                             </div>
 
                             <p className="mt-1 text-sm text-muted-foreground">
-                                {foodListing.food_category.name} ·{" "}
+                                {foodListing.food_category.name} ·{' '}
                                 {foodListing.organization.name}
                             </p>
                         </div>
@@ -177,7 +177,7 @@ export default function ShowFoodListing({ foodListing, canManage }: Props) {
                                     Total quantity
                                 </p>
                                 <p className="text-2xl font-bold">
-                                    {foodListing.quantity}{" "}
+                                    {foodListing.quantity}{' '}
                                     <span className="text-sm font-medium text-muted-foreground">
                                         {foodListing.unit}
                                     </span>
@@ -196,7 +196,7 @@ export default function ShowFoodListing({ foodListing, canManage }: Props) {
                                     Available quantity
                                 </p>
                                 <p className="text-2xl font-bold">
-                                    {foodListing.available_quantity}{" "}
+                                    {foodListing.available_quantity}{' '}
                                     <span className="text-sm font-medium text-muted-foreground">
                                         {foodListing.unit}
                                     </span>
@@ -256,7 +256,7 @@ export default function ShowFoodListing({ foodListing, canManage }: Props) {
                                 </p>
                                 <p className="text-sm leading-7 text-muted-foreground">
                                     {foodListing.description ||
-                                        "No description has been added yet."}
+                                        'No description has been added yet.'}
                                 </p>
                             </div>
 
@@ -321,7 +321,7 @@ export default function ShowFoodListing({ foodListing, canManage }: Props) {
                                 </p>
                                 <p className="text-sm leading-7 text-muted-foreground">
                                     {foodListing.pickup_instructions ||
-                                        "No special pickup instructions."}
+                                        'No special pickup instructions.'}
                                 </p>
                             </div>
                         </CardContent>
@@ -356,7 +356,7 @@ export default function ShowFoodListing({ foodListing, canManage }: Props) {
                                     Address
                                 </p>
                                 <p className="text-sm font-medium">
-                                    {location || "Not provided"}
+                                    {location || 'Not provided'}
                                 </p>
                             </div>
                         </div>
@@ -367,7 +367,7 @@ export default function ShowFoodListing({ foodListing, canManage }: Props) {
                             </p>
                             <p className="text-sm font-medium">
                                 {foodListing.organization.email ||
-                                    "Not provided"}
+                                    'Not provided'}
                             </p>
                         </div>
 
@@ -377,7 +377,7 @@ export default function ShowFoodListing({ foodListing, canManage }: Props) {
                             </p>
                             <p className="text-sm font-medium">
                                 {foodListing.organization.phone ||
-                                    "Not provided"}
+                                    'Not provided'}
                             </p>
                         </div>
                     </CardContent>

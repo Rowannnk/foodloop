@@ -1,20 +1,20 @@
-import { Head, Link } from "@inertiajs/react";
-import { ArrowLeft, Building2 } from "lucide-react";
-import OrganizationForm from "@/components/organizations/organization-form";
-import { Button } from "@/components/ui/button";
+import { Head, Link } from '@inertiajs/react';
+import { ArrowLeft, Building2 } from 'lucide-react';
+import OrganizationForm from '@/components/organizations/organization-form';
+import { Button } from '@/components/ui/button';
 import {
     Card,
     CardContent,
     CardDescription,
     CardHeader,
     CardTitle,
-} from "@/components/ui/card";
+} from '@/components/ui/card';
 
 type Owner = {
     id: number;
     name: string;
     email: string;
-    role: "DONOR" | "RECIPIENT";
+    role: 'DONOR' | 'RECIPIENT';
 };
 
 type Props = {
@@ -52,8 +52,8 @@ export default function CreateOrganization({
 
                     <p className="mt-1 text-sm text-muted-foreground">
                         {isAdmin
-                            ? "Create an organization and assign it to the correct account."
-                            : "Add your organization to FoodLoop."}
+                            ? 'Create an organization and assign it to the correct account.'
+                            : 'Add your organization to FoodLoop.'}
                     </p>
                 </div>
 

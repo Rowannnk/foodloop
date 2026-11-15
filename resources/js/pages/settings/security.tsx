@@ -1,12 +1,12 @@
-import { Form, Head } from "@inertiajs/react";
-import { useRef } from "react";
-import SecurityController from "@/actions/App/Http/Controllers/Settings/SecurityController";
-import Heading from "@/components/heading";
-import InputError from "@/components/input-error";
-import PasswordInput from "@/components/password-input";
-import { Button } from "@/components/ui/button";
-import { Label } from "@/components/ui/label";
-import { edit } from "@/routes/security";
+import { Form, Head } from '@inertiajs/react';
+import { useRef } from 'react';
+import SecurityController from '@/actions/App/Http/Controllers/Settings/SecurityController';
+import Heading from '@/components/heading';
+import InputError from '@/components/input-error';
+import PasswordInput from '@/components/password-input';
+import { Button } from '@/components/ui/button';
+import { Label } from '@/components/ui/label';
+import { edit } from '@/routes/security';
 
 type Props = {
     passwordRules: string;
@@ -35,9 +35,9 @@ export default function Security({ passwordRules }: Props) {
                         preserveScroll: true,
                     }}
                     resetOnError={[
-                        "password",
-                        "password_confirmation",
-                        "current_password",
+                        'password',
+                        'password_confirmation',
+                        'current_password',
                     ]}
                     resetOnSuccess
                     onError={(errors) => {
@@ -124,7 +124,7 @@ export default function Security({ passwordRules }: Props) {
 Security.layout = {
     breadcrumbs: [
         {
-            title: "Security settings",
+            title: 'Security settings',
             href: edit(),
         },
     ],

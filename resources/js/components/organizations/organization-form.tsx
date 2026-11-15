@@ -1,7 +1,7 @@
-import { useForm } from "@inertiajs/react";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
+import { useForm } from '@inertiajs/react';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
 
 type Organization = {
     id: number;
@@ -21,7 +21,7 @@ type Owner = {
     id: number;
     name: string;
     email: string;
-    role: "DONOR" | "RECIPIENT";
+    role: 'DONOR' | 'RECIPIENT';
 };
 
 type OrganizationFormData = {
@@ -46,11 +46,11 @@ type Props = {
 };
 
 const typeLabels: Record<string, string> = {
-    RESTAURANT: "Restaurant",
-    CAFE: "Cafe",
-    BAKERY: "Bakery",
-    SUPERMARKET: "Supermarket",
-    CHARITY: "Charity",
+    RESTAURANT: 'Restaurant',
+    CAFE: 'Cafe',
+    BAKERY: 'Bakery',
+    SUPERMARKET: 'Supermarket',
+    CHARITY: 'Charity',
 };
 
 export default function OrganizationForm({
@@ -62,21 +62,21 @@ export default function OrganizationForm({
     const isEditing = Boolean(organization);
 
     const form = useForm<OrganizationFormData>({
-        name: organization?.name ?? "",
-        organization_type: organization?.organization_type ?? "",
-        owner_id: "",
-        description: organization?.description ?? "",
-        email: organization?.email ?? "",
-        phone: organization?.phone ?? "",
-        address: organization?.address ?? "",
-        city: organization?.city ?? "",
-        postal_code: organization?.postal_code ?? "",
-        country: organization?.country ?? "",
+        name: organization?.name ?? '',
+        organization_type: organization?.organization_type ?? '',
+        owner_id: '',
+        description: organization?.description ?? '',
+        email: organization?.email ?? '',
+        phone: organization?.phone ?? '',
+        address: organization?.address ?? '',
+        city: organization?.city ?? '',
+        postal_code: organization?.postal_code ?? '',
+        country: organization?.country ?? '',
         is_active: organization?.is_active ?? true,
     });
 
     const expectedOwnerRole =
-        form.data.organization_type === "CHARITY" ? "RECIPIENT" : "DONOR";
+        form.data.organization_type === 'CHARITY' ? 'RECIPIENT' : 'DONOR';
 
     const availableOwners = owners.filter(
         (owner) => owner.role === expectedOwnerRole,
@@ -90,7 +90,7 @@ export default function OrganizationForm({
             return;
         }
 
-        form.post("/organizations");
+        form.post('/organizations');
     }
 
     return (
@@ -112,7 +112,7 @@ export default function OrganizationForm({
                             id="name"
                             value={form.data.name}
                             onChange={(event) =>
-                                form.setData("name", event.target.value)
+                                form.setData('name', event.target.value)
                             }
                             placeholder="e.g. Fresh Corner Restaurant"
                             required
@@ -135,7 +135,7 @@ export default function OrganizationForm({
                                 form.setData((data) => ({
                                     ...data,
                                     organization_type: event.target.value,
-                                    owner_id: "",
+                                    owner_id: '',
                                 }));
                             }}
                             required
@@ -165,7 +165,7 @@ export default function OrganizationForm({
                             id="owner_id"
                             value={form.data.owner_id}
                             onChange={(event) =>
-                                form.setData("owner_id", event.target.value)
+                                form.setData('owner_id', event.target.value)
                             }
                             required
                             disabled={!form.data.organization_type}
@@ -173,8 +173,8 @@ export default function OrganizationForm({
                         >
                             <option value="">
                                 {!form.data.organization_type
-                                    ? "Select organization type first"
-                                    : "Select an owner"}
+                                    ? 'Select organization type first'
+                                    : 'Select an owner'}
                             </option>
                             {availableOwners.map((owner) => (
                                 <option key={owner.id} value={owner.id}>
@@ -183,9 +183,9 @@ export default function OrganizationForm({
                             ))}
                         </select>
                         <p className="text-xs text-muted-foreground">
-                            {expectedOwnerRole === "DONOR"
-                                ? "Only donor accounts can own restaurants, cafes, bakeries and supermarkets."
-                                : "Only recipient accounts can own charity organizations."}
+                            {expectedOwnerRole === 'DONOR'
+                                ? 'Only donor accounts can own restaurants, cafes, bakeries and supermarkets.'
+                                : 'Only recipient accounts can own charity organizations.'}
                         </p>
                         {availableOwners.length === 0 &&
                             form.data.organization_type && (
@@ -208,7 +208,7 @@ export default function OrganizationForm({
                         id="description"
                         value={form.data.description}
                         onChange={(event) =>
-                            form.setData("description", event.target.value)
+                            form.setData('description', event.target.value)
                         }
                         placeholder="Tell people about your organization..."
                         rows={4}
@@ -242,7 +242,7 @@ export default function OrganizationForm({
                             type="email"
                             value={form.data.email}
                             onChange={(event) =>
-                                form.setData("email", event.target.value)
+                                form.setData('email', event.target.value)
                             }
                             placeholder="contact@example.com"
                         />
@@ -259,7 +259,7 @@ export default function OrganizationForm({
                             id="phone"
                             value={form.data.phone}
                             onChange={(event) =>
-                                form.setData("phone", event.target.value)
+                                form.setData('phone', event.target.value)
                             }
                             placeholder="+34 600 000 000"
                         />
@@ -291,7 +291,7 @@ export default function OrganizationForm({
                             id="address"
                             value={form.data.address}
                             onChange={(event) =>
-                                form.setData("address", event.target.value)
+                                form.setData('address', event.target.value)
                             }
                             placeholder="Street and building number"
                         />
@@ -309,7 +309,7 @@ export default function OrganizationForm({
                                 id="city"
                                 value={form.data.city}
                                 onChange={(event) =>
-                                    form.setData("city", event.target.value)
+                                    form.setData('city', event.target.value)
                                 }
                                 placeholder="Barcelona"
                             />
@@ -327,7 +327,7 @@ export default function OrganizationForm({
                                 value={form.data.postal_code}
                                 onChange={(event) =>
                                     form.setData(
-                                        "postal_code",
+                                        'postal_code',
                                         event.target.value,
                                     )
                                 }
@@ -346,7 +346,7 @@ export default function OrganizationForm({
                                 id="country"
                                 value={form.data.country}
                                 onChange={(event) =>
-                                    form.setData("country", event.target.value)
+                                    form.setData('country', event.target.value)
                                 }
                                 placeholder="Spain"
                             />
@@ -375,7 +375,7 @@ export default function OrganizationForm({
                                 checked={form.data.is_active}
                                 onChange={(event) =>
                                     form.setData(
-                                        "is_active",
+                                        'is_active',
                                         event.target.checked,
                                     )
                                 }
@@ -415,10 +415,10 @@ export default function OrganizationForm({
                     }
                 >
                     {form.processing
-                        ? "Saving..."
+                        ? 'Saving...'
                         : isEditing
-                          ? "Save changes"
-                          : "Create organization"}
+                          ? 'Save changes'
+                          : 'Create organization'}
                 </Button>
             </div>
         </form>

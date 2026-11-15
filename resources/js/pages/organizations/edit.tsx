@@ -1,14 +1,14 @@
-import { Head, Link } from "@inertiajs/react";
-import { ArrowLeft, Building2 } from "lucide-react";
-import OrganizationForm from "@/components/organizations/organization-form";
-import { Button } from "@/components/ui/button";
+import { Head, Link } from '@inertiajs/react';
+import { ArrowLeft, Building2 } from 'lucide-react';
+import OrganizationForm from '@/components/organizations/organization-form';
+import { Button } from '@/components/ui/button';
 import {
     Card,
     CardContent,
     CardDescription,
     CardHeader,
     CardTitle,
-} from "@/components/ui/card";
+} from '@/components/ui/card';
 
 type Organization = {
     id: number;

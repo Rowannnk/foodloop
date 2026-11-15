@@ -1,4 +1,4 @@
-import { Head, Link, router } from "@inertiajs/react";
+import { Head, Link, router } from '@inertiajs/react';
 import {
     ArrowLeft,
     Building2,
@@ -9,15 +9,15 @@ import {
     Phone,
     Trash2,
     Utensils,
-} from "lucide-react";
-import { Button } from "@/components/ui/button";
+} from 'lucide-react';
+import { Button } from '@/components/ui/button';
 import {
     Card,
     CardContent,
     CardDescription,
     CardHeader,
     CardTitle,
-} from "@/components/ui/card";
+} from '@/components/ui/card';
 
 type Organization = {
     id: number;
@@ -41,11 +41,11 @@ type Props = {
 };
 
 const typeLabels: Record<string, string> = {
-    RESTAURANT: "Restaurant",
-    CAFE: "Cafe",
-    BAKERY: "Bakery",
-    SUPERMARKET: "Supermarket",
-    CHARITY: "Charity",
+    RESTAURANT: 'Restaurant',
+    CAFE: 'Cafe',
+    BAKERY: 'Bakery',
+    SUPERMARKET: 'Supermarket',
+    CHARITY: 'Charity',
 };
 
 export default function ShowOrganization({ organization }: Props) {
@@ -66,7 +66,7 @@ export default function ShowOrganization({ organization }: Props) {
         organization.country,
     ]
         .filter(Boolean)
-        .join(", ");
+        .join(', ');
 
     return (
         <>
@@ -95,13 +95,13 @@ export default function ShowOrganization({ organization }: Props) {
                                 <span
                                     className={`rounded-full px-2.5 py-1 text-xs font-medium ${
                                         organization.is_active
-                                            ? "bg-emerald-500/10 text-emerald-700 dark:text-emerald-400"
-                                            : "bg-muted text-muted-foreground"
+                                            ? 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-400'
+                                            : 'bg-muted text-muted-foreground'
                                     }`}
                                 >
                                     {organization.is_active
-                                        ? "Active"
-                                        : "Inactive"}
+                                        ? 'Active'
+                                        : 'Inactive'}
                                 </span>
                             </div>
 
@@ -203,7 +203,7 @@ export default function ShowOrganization({ organization }: Props) {
                         <CardContent>
                             <p className="text-sm leading-7 text-muted-foreground">
                                 {organization.description ||
-                                    "No description has been added yet."}
+                                    'No description has been added yet.'}
                             </p>
                         </CardContent>
                     </Card>
@@ -224,7 +224,7 @@ export default function ShowOrganization({ organization }: Props) {
                                         Email
                                     </p>
                                     <p className="text-sm font-medium">
-                                        {organization.email || "Not provided"}
+                                        {organization.email || 'Not provided'}
                                     </p>
                                 </div>
                             </div>
@@ -236,7 +236,7 @@ export default function ShowOrganization({ organization }: Props) {
                                         Phone
                                     </p>
                                     <p className="text-sm font-medium">
-                                        {organization.phone || "Not provided"}
+                                        {organization.phone || 'Not provided'}
                                     </p>
                                 </div>
                             </div>
@@ -248,7 +248,7 @@ export default function ShowOrganization({ organization }: Props) {
                                         Address
                                     </p>
                                     <p className="text-sm font-medium">
-                                        {location || "Not provided"}
+                                        {location || 'Not provided'}
                                     </p>
                                 </div>
                             </div>

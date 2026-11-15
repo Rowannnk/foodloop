@@ -1,7 +1,7 @@
-import { useForm } from "@inertiajs/react";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
+import { useForm } from '@inertiajs/react';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
 
 type Organization = {
     id: number;
@@ -52,20 +52,20 @@ type Props = {
 
 function formatDateTime(value: string | null | undefined): string {
     if (!value) {
-        return "";
+        return '';
     }
 
     const date = new Date(value);
 
     if (Number.isNaN(date.getTime())) {
-        return "";
+        return '';
     }
 
     const year = date.getFullYear();
-    const month = String(date.getMonth() + 1).padStart(2, "0");
-    const day = String(date.getDate()).padStart(2, "0");
-    const hours = String(date.getHours()).padStart(2, "0");
-    const minutes = String(date.getMinutes()).padStart(2, "0");
+    const month = String(date.getMonth() + 1).padStart(2, '0');
+    const day = String(date.getDate()).padStart(2, '0');
+    const hours = String(date.getHours()).padStart(2, '0');
+    const minutes = String(date.getMinutes()).padStart(2, '0');
 
     return `${year}-${month}-${day}T${hours}:${minutes}`;
 }
@@ -78,19 +78,19 @@ export default function FoodListingForm({
     const isEditing = Boolean(foodListing);
 
     const form = useForm<FoodListingFormData>({
-        organization_id: foodListing ? String(foodListing.organization_id) : "",
+        organization_id: foodListing ? String(foodListing.organization_id) : '',
         food_category_id: foodListing
             ? String(foodListing.food_category_id)
-            : "",
-        title: foodListing?.title ?? "",
-        description: foodListing?.description ?? "",
-        quantity: foodListing ? String(foodListing.quantity) : "",
-        unit: foodListing?.unit ?? "pieces",
+            : '',
+        title: foodListing?.title ?? '',
+        description: foodListing?.description ?? '',
+        quantity: foodListing ? String(foodListing.quantity) : '',
+        unit: foodListing?.unit ?? 'pieces',
         prepared_at: formatDateTime(foodListing?.prepared_at),
         expires_at: formatDateTime(foodListing?.expires_at),
         pickup_starts_at: formatDateTime(foodListing?.pickup_starts_at),
         pickup_ends_at: formatDateTime(foodListing?.pickup_ends_at),
-        pickup_instructions: foodListing?.pickup_instructions ?? "",
+        pickup_instructions: foodListing?.pickup_instructions ?? '',
     });
 
     function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
@@ -101,7 +101,7 @@ export default function FoodListingForm({
             return;
         }
 
-        form.post("/food-listings");
+        form.post('/food-listings');
     }
 
     return (
@@ -128,7 +128,7 @@ export default function FoodListingForm({
                                 value={form.data.organization_id}
                                 onChange={(event) =>
                                     form.setData(
-                                        "organization_id",
+                                        'organization_id',
                                         event.target.value,
                                     )
                                 }
@@ -147,7 +147,7 @@ export default function FoodListingForm({
                                         {organization.name}
                                         {organization.city
                                             ? ` - ${organization.city}`
-                                            : ""}
+                                            : ''}
                                     </option>
                                 ))}
                             </select>
@@ -170,7 +170,7 @@ export default function FoodListingForm({
                             value={form.data.food_category_id}
                             onChange={(event) =>
                                 form.setData(
-                                    "food_category_id",
+                                    'food_category_id',
                                     event.target.value,
                                 )
                             }
@@ -201,7 +201,7 @@ export default function FoodListingForm({
                             id="title"
                             value={form.data.title}
                             onChange={(event) =>
-                                form.setData("title", event.target.value)
+                                form.setData('title', event.target.value)
                             }
                             placeholder="e.g. Fresh Vegetable Rice Bowls"
                             required
@@ -219,7 +219,7 @@ export default function FoodListingForm({
                             id="description"
                             value={form.data.description}
                             onChange={(event) =>
-                                form.setData("description", event.target.value)
+                                form.setData('description', event.target.value)
                             }
                             placeholder="Describe the food, ingredients or packaging..."
                             rows={4}
@@ -256,7 +256,7 @@ export default function FoodListingForm({
                             step="1"
                             value={form.data.quantity}
                             onChange={(event) =>
-                                form.setData("quantity", event.target.value)
+                                form.setData('quantity', event.target.value)
                             }
                             placeholder="e.g. 50"
                             required
@@ -274,7 +274,7 @@ export default function FoodListingForm({
                             id="unit"
                             value={form.data.unit}
                             onChange={(event) =>
-                                form.setData("unit", event.target.value)
+                                form.setData('unit', event.target.value)
                             }
                             placeholder="e.g. pieces, portions, kg, boxes"
                             maxLength={30}
@@ -309,7 +309,7 @@ export default function FoodListingForm({
                             type="datetime-local"
                             value={form.data.prepared_at}
                             onChange={(event) =>
-                                form.setData("prepared_at", event.target.value)
+                                form.setData('prepared_at', event.target.value)
                             }
                         />
                         {form.errors.prepared_at && (
@@ -328,7 +328,7 @@ export default function FoodListingForm({
                             type="datetime-local"
                             value={form.data.expires_at}
                             onChange={(event) =>
-                                form.setData("expires_at", event.target.value)
+                                form.setData('expires_at', event.target.value)
                             }
                             required
                         />
@@ -363,7 +363,7 @@ export default function FoodListingForm({
                             value={form.data.pickup_starts_at}
                             onChange={(event) =>
                                 form.setData(
-                                    "pickup_starts_at",
+                                    'pickup_starts_at',
                                     event.target.value,
                                 )
                             }
@@ -384,7 +384,7 @@ export default function FoodListingForm({
                             value={form.data.pickup_ends_at}
                             onChange={(event) =>
                                 form.setData(
-                                    "pickup_ends_at",
+                                    'pickup_ends_at',
                                     event.target.value,
                                 )
                             }
@@ -407,7 +407,7 @@ export default function FoodListingForm({
                         value={form.data.pickup_instructions}
                         onChange={(event) =>
                             form.setData(
-                                "pickup_instructions",
+                                'pickup_instructions',
                                 event.target.value,
                             )
                         }
@@ -435,10 +435,10 @@ export default function FoodListingForm({
 
                 <Button type="submit" disabled={form.processing}>
                     {form.processing
-                        ? "Saving..."
+                        ? 'Saving...'
                         : isEditing
-                          ? "Save changes"
-                          : "Publish food listing"}
+                          ? 'Save changes'
+                          : 'Publish food listing'}
                 </Button>
             </div>
         </form>
