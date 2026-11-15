@@ -9,6 +9,11 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 
+/**
+ * @property int $id
+ * @property int $food_listing_id
+ * @property int $user_id
+ */
 #[Fillable([
     'food_listing_id',
     'user_id',
@@ -23,33 +28,25 @@ class Reservation extends Model
     /** @use HasFactory<ReservationFactory> */
     use HasFactory;
 
-    /**
-     * Get the food listing being reserved.
-     */
+    /** @return BelongsTo<FoodListing, $this> */
     public function foodListing(): BelongsTo
     {
         return $this->belongsTo(FoodListing::class);
     }
 
-    /**
-     * Get the user who made this reservation.
-     */
+    /** @return BelongsTo<User, $this> */
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);
     }
 
-    /**
-     * Get the pickup associated with this reservation.
-     */
+    /** @return HasOne<Pickup, $this> */
     public function pickup(): HasOne
     {
         return $this->hasOne(Pickup::class);
     }
 
-    /**
-     * Cast reservation fields.
-     */
+    /** @return array<string, string> */
     protected function casts(): array
     {
         return [

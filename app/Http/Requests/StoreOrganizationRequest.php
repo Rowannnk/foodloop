@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests;
 
+use App\Models\User;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
@@ -13,10 +14,13 @@ class StoreOrganizationRequest extends FormRequest
             && in_array($this->user()->role, ['ADMIN', 'DONOR', 'RECIPIENT'], true);
     }
 
+    /** @return array<string, mixed> */
     public function rules(): array
     {
         $user = $this->user();
-
+        if (! $user instanceof User) {
+            return [];
+        }
         $allowedTypes = match ($user->role) {
             'ADMIN' => [
                 'RESTAURANT',

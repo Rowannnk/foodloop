@@ -11,9 +11,14 @@ use Illuminate\Support\Str;
  */
 class FoodCategoryFactory extends Factory
 {
+    /** @return array<string, mixed> */
     public function definition(): array
     {
-        $name = fake()->unique()->words(2, true);
+        $words = fake()->unique()->words(2);
+
+        $name = is_array($words)
+            ? implode(' ', $words)
+            : $words;
 
         return [
             'name' => Str::title($name),

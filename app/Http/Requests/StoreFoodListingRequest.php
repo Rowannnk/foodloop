@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests;
 
+use App\Models\User;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
@@ -20,9 +21,13 @@ class StoreFoodListingRequest extends FormRequest
             && in_array($this->user()->role, ['ADMIN', 'DONOR'], true);
     }
 
+    /** @return array<string, mixed> */
     public function rules(): array
     {
         $user = $this->user();
+        if (! $user instanceof User) {
+            return [];
+        }
 
         $organizationRule = Rule::exists('organizations', 'id')
             ->where('is_active', true)

@@ -8,13 +8,6 @@ use Illuminate\Validation\Rule;
 
 class UpdateFoodListingRequest extends FormRequest
 {
-    private const DONOR_TYPES = [
-        'RESTAURANT',
-        'CAFE',
-        'BAKERY',
-        'SUPERMARKET',
-    ];
-
     public function authorize(): bool
     {
         $user = $this->user();
@@ -30,16 +23,22 @@ class UpdateFoodListingRequest extends FormRequest
                 ->exists();
     }
 
+    /**
+     * @return array<string, mixed>
+     */
     public function rules(): array
     {
         $listing = $this->route('food_listing');
 
-        $reservedQuantity = $listing->reservations()
+        if (! $listing instanceof FoodListing) {
+            return [];
+        }
+
+        $reservedQuantity = (int) $listing->reservations()
             ->where('status', '!=', 'CANCELLED')
             ->sum('quantity');
 
         return [
-            // The organization cannot be changed after publication.
             'organization_id' => ['prohibited'],
 
             'food_category_id' => [

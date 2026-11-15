@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests;
 
+use App\Models\Organization;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
@@ -9,15 +10,24 @@ class UpdateOrganizationRequest extends FormRequest
 {
     public function authorize(): bool
     {
-        return $this->user() !== null
-            && in_array($this->user()->role, ['ADMIN', 'DONOR', 'RECIPIENT'], true);
+        $user = $this->user();
+
+        return $user !== null
+            && in_array($user->role, ['ADMIN', 'DONOR', 'RECIPIENT'], true);
     }
 
+    /**
+     * @return array<string, mixed>
+     */
     public function rules(): array
     {
         $organization = $this->route('organization');
 
-        $ownerRole = $organization->user()->value('role');
+        if (! $organization instanceof Organization) {
+            return [];
+        }
+
+        $ownerRole = $organization->user->role;
 
         $allowedTypes = $ownerRole === 'RECIPIENT'
             ? ['CHARITY']

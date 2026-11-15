@@ -30,19 +30,17 @@ class OrganizationController extends Controller
     {
         $user = $request->user();
 
-        $organizations = $user->isAdmin()
-            ? Organization::query()
-            : $user->organizations();
-
-        $organizations = $organizations
+        $query = Organization::query()
             ->with(['user:id,name,email,role'])
             ->withCount('foodListings')
-            ->latest()
-            ->paginate(10)
-            ->withQueryString();
+            ->latest();
+
+        if (! $user->isAdmin()) {
+            $query->where('user_id', $user->id);
+        }
 
         return Inertia::render('organizations/index', [
-            'organizations' => $organizations,
+            'organizations' => $query->paginate(10)->withQueryString(),
         ]);
     }
 
@@ -170,7 +168,9 @@ class OrganizationController extends Controller
             return $organization;
         }
 
-        return $user->organizations()->findOrFail($organization->id);
+        return Organization::query()
+            ->where('user_id', $user->id)
+            ->findOrFail($organization->id);
     }
 
     private function generateUniqueSlug(

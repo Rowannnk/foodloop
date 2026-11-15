@@ -111,7 +111,10 @@ class FoodListingController extends Controller
     {
         $data = $request->validated();
 
-        $organization = Organization::findOrFail($data['organization_id']);
+        /** @var Organization $organization */
+        $organization = Organization::query()->findOrFail(
+            (int) $data['organization_id']
+        );
 
         $organization->foodListings()->create([
             ...$data,

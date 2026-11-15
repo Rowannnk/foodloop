@@ -9,6 +9,15 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
+/**
+ * @property int $id
+ * @property int $user_id
+ * @property string $name
+ * @property string $slug
+ * @property string $organization_type
+ * @property bool $is_active
+ * @property-read User $user
+ */
 #[Fillable([
     'user_id',
     'name',
@@ -28,17 +37,13 @@ class Organization extends Model
     /** @use HasFactory<OrganizationFactory> */
     use HasFactory;
 
-    /**
-     * Get the user who owns this organization.
-     */
+    /** @return BelongsTo<User, $this> */
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);
     }
 
-    /**
-     * Get all food listings published by this organization.
-     */
+    /** @return HasMany<FoodListing, $this> */
     public function foodListings(): HasMany
     {
         return $this->hasMany(FoodListing::class);

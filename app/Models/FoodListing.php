@@ -8,7 +8,26 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Support\Carbon;
 
+/**
+ * @property int $id
+ * @property int $organization_id
+ * @property int $food_category_id
+ * @property string $title
+ * @property string|null $description
+ * @property int $quantity
+ * @property int $available_quantity
+ * @property string $unit
+ * @property Carbon|null $prepared_at
+ * @property Carbon|null $expires_at
+ * @property Carbon $pickup_starts_at
+ * @property Carbon $pickup_ends_at
+ * @property string|null $pickup_instructions
+ * @property string $status
+ * @property-read Organization $organization
+ * @property-read FoodCategory $foodCategory
+ */
 #[Fillable([
     'organization_id',
     'food_category_id',
@@ -29,33 +48,25 @@ class FoodListing extends Model
     /** @use HasFactory<FoodListingFactory> */
     use HasFactory;
 
-    /**
-     * Get the organization that published this listing.
-     */
+    /** @return BelongsTo<Organization, $this> */
     public function organization(): BelongsTo
     {
         return $this->belongsTo(Organization::class);
     }
 
-    /**
-     * Get the category of this food listing.
-     */
+    /** @return BelongsTo<FoodCategory, $this> */
     public function foodCategory(): BelongsTo
     {
         return $this->belongsTo(FoodCategory::class);
     }
 
-    /**
-     * Get all reservations for this food listing.
-     */
+    /** @return HasMany<Reservation, $this> */
     public function reservations(): HasMany
     {
         return $this->hasMany(Reservation::class);
     }
 
-    /**
-     * Cast date and quantity fields.
-     */
+    /** @return array<string, string> */
     protected function casts(): array
     {
         return [

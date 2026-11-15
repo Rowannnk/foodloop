@@ -8,6 +8,11 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
+/**
+ * @property int $id
+ * @property int $reservation_id
+ * @property int|null $confirmed_by
+ */
 #[Fillable([
     'reservation_id',
     'confirmed_by',
@@ -21,25 +26,19 @@ class Pickup extends Model
     /** @use HasFactory<PickupFactory> */
     use HasFactory;
 
-    /**
-     * Get the reservation associated with this pickup.
-     */
+    /** @return BelongsTo<Reservation, $this> */
     public function reservation(): BelongsTo
     {
         return $this->belongsTo(Reservation::class);
     }
 
-    /**
-     * Get the user who confirmed the pickup.
-     */
+    /** @return BelongsTo<User, $this> */
     public function confirmer(): BelongsTo
     {
         return $this->belongsTo(User::class, 'confirmed_by');
     }
 
-    /**
-     * Cast pickup fields.
-     */
+    /** @return array<string, string> */
     protected function casts(): array
     {
         return [
