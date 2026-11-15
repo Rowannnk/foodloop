@@ -2,12 +2,13 @@
 
 namespace Database\Factories;
 
+use App\Models\Organization;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Support\Str;
 
 /**
- * @extends Factory<\App\Models\Organization>
+ * @extends Factory<Organization>
  */
 class OrganizationFactory extends Factory
 {
@@ -19,7 +20,7 @@ class OrganizationFactory extends Factory
             'user_id' => User::factory(),
 
             'name' => $name,
-            'slug' => Str::slug($name) . '-' . fake()->unique()->numberBetween(1000, 999999),
+            'slug' => Str::slug($name).'-'.fake()->unique()->numberBetween(1000, 999999),
 
             'organization_type' => fake()->randomElement([
                 'RESTAURANT',

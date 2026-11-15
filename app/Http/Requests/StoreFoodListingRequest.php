@@ -28,7 +28,7 @@ class StoreFoodListingRequest extends FormRequest
             ->where('is_active', true)
             ->whereIn('organization_type', self::DONOR_TYPES);
 
-        if (!$user->isAdmin()) {
+        if (! $user->isAdmin()) {
             $organizationRule->where('user_id', $user->id);
         }
 

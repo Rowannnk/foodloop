@@ -245,7 +245,6 @@ test('admins can update another users organization', function () {
     ]);
 });
 
-
 test('recipients can only manage their own charity organizations', function () {
     $recipient = User::factory()->create(['role' => 'RECIPIENT']);
     $anotherRecipient = User::factory()->create(['role' => 'RECIPIENT']);
@@ -310,4 +309,3 @@ test('recipients can only manage their own charity organizations', function () {
         'organization_type' => 'CHARITY',
     ]);
 });
-

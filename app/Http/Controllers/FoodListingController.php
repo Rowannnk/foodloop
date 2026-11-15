@@ -2,19 +2,18 @@
 
 namespace App\Http\Controllers;
 
-
 use App\Http\Requests\StoreFoodListingRequest;
 use App\Http\Requests\UpdateFoodListingRequest;
 use App\Models\FoodCategory;
 use App\Models\FoodListing;
 use App\Models\Organization;
+use App\Models\User;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
 use Inertia\Inertia;
 use Inertia\Response;
-use Illuminate\Support\Facades\Auth;
-use App\Models\User;
 
 class FoodListingController extends Controller
 {
@@ -71,9 +70,9 @@ class FoodListingController extends Controller
      */
     public function create(): Response
     {
-       $user = Auth::user();
+        $user = Auth::user();
 
-        if (!$user instanceof User) {
+        if (! $user instanceof User) {
             abort(401);
         }
 
@@ -85,7 +84,7 @@ class FoodListingController extends Controller
         $organizations = Organization::query()
             ->where('is_active', true)
             ->whereIn('organization_type', self::DONOR_TYPES)
-            ->when(!$user->isAdmin(), function ($query) use ($user) {
+            ->when(! $user->isAdmin(), function ($query) use ($user) {
                 $query->where('user_id', $user->id);
             })
             ->orderBy('name')
@@ -130,16 +129,16 @@ class FoodListingController extends Controller
      */
     public function show(FoodListing $foodListing): Response
     {
-       $user = Auth::user();
+        $user = Auth::user();
 
-        if (!$user instanceof User) {
+        if (! $user instanceof User) {
             abort(401);
         }
 
         $foodListing->load([
-        'organization:id,name,organization_type,description,email,phone,address,city,country,is_active',
-        'foodCategory:id,name,is_active',
-    ]);
+            'organization:id,name,organization_type,description,email,phone,address,city,country,is_active',
+            'foodCategory:id,name,is_active',
+        ]);
 
         if ($user->isAdmin()) {
         } elseif ($user->isDonor()) {
@@ -264,7 +263,7 @@ class FoodListingController extends Controller
     {
         $user = Auth::user();
 
-        if (!$user instanceof User) {
+        if (! $user instanceof User) {
             abort(401);
         }
 
@@ -273,7 +272,7 @@ class FoodListingController extends Controller
             403
         );
 
-        if (!$user->isAdmin()) {
+        if (! $user->isAdmin()) {
             $this->ensureListingOwnership($foodListing);
         }
     }

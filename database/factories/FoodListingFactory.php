@@ -3,11 +3,12 @@
 namespace Database\Factories;
 
 use App\Models\FoodCategory;
+use App\Models\FoodListing;
 use App\Models\Organization;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
- * @extends Factory<\App\Models\FoodListing>
+ * @extends Factory<FoodListing>
  */
 class FoodListingFactory extends Factory
 {

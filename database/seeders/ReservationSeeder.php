@@ -85,7 +85,7 @@ class ReservationSeeder extends Seeder
 
                 if ($user->organizations()->whereKey($listing->organization_id)->exists()) {
                     throw new RuntimeException(
-                        "A user cannot reserve food from their own organization."
+                        'A user cannot reserve food from their own organization.'
                     );
                 }
 

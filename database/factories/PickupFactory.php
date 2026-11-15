@@ -2,12 +2,13 @@
 
 namespace Database\Factories;
 
+use App\Models\Pickup;
 use App\Models\Reservation;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Support\Str;
 
 /**
- * @extends Factory<\App\Models\Pickup>
+ * @extends Factory<Pickup>
  */
 class PickupFactory extends Factory
 {

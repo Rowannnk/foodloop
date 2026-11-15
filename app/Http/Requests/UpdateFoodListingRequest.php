@@ -20,7 +20,7 @@ class UpdateFoodListingRequest extends FormRequest
         $user = $this->user();
         $listing = $this->route('food_listing');
 
-        if (!$user || !$listing instanceof FoodListing) {
+        if (! $user || ! $listing instanceof FoodListing) {
             return false;
         }
 
@@ -55,7 +55,7 @@ class UpdateFoodListingRequest extends FormRequest
             'quantity' => [
                 'required',
                 'integer',
-                'min:' . max(1, $reservedQuantity),
+                'min:'.max(1, $reservedQuantity),
                 'max:100000',
             ],
 
